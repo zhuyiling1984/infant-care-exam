@@ -1,35 +1,15 @@
-# 上海沅点家政--在线培训系统V1.0｜育婴师岗位专业能力在线测试（邀请码制 · 静态托管版）
+# 育婴师岗位专业能力在线测试（邀请码制 · 静态托管版）
 
 > 首期试点：只做「育婴师」1 个岗位；邀请码制；不含疾病诊断、用药与治疗类题目。
 > 题库依据：育婴员国家基本职业培训包（五级至三级）+ WHO 婴幼儿喂养指南。
 > 版本：V1.5（2026-12-31）｜ 专家包 v1.0.1
-> 修订：V1.1 统一品牌与字号；V1.5 公网入口迁至 GitHub Pages（地址不含 workbuddy、无需 sharecode），题库与判分未变。
 
-## 一、这个仓库是什么
-
-**公网入口**（GitHub Pages，公开静态站点，电脑、手机、外部网络均可直接访问，无需任何参数）：
-
-- 考生端：https://zhuyiling1984.github.io/infant-care-exam/
-- 管理员台：https://zhuyiling1984.github.io/infant-care-exam/admin.html （口令 `Ydjy-2026`）
-- 仓库：https://github.com/zhuyiling1984/infant-care-exam
-- **PC 端**：复制上面链接到 Chrome / Edge 最新版地址栏打开，收藏书签即可；地址不含 workbuddy，也无需 `sharecode`。本地 `127.0.0.1:8137` 仅作内部试测。
-- **手机端**：与电脑端用同一条链接（无需单独地址），手机浏览器粘贴即可；或扫码：考生入口二维码 https://www.workbuddy.cn/space/d/bKE497ZQPEEtE89iSCKhw1 ／ 管理员入口二维码 https://www.workbuddy.cn/space/d/J6ImauH2gPVYWcL0LHZGsH （本地文件 `育婴师在线测试_手机端考生入口二维码.png`、`育婴师在线测试_手机端管理员入口二维码.png`，已指向新地址）。
-- 旧平台链接 `https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z` 仍可访问，但地址含 workbuddy 且需带参，已不再对外发放。
-
-**本地预览入口**（仅本机 / 同一 Wi-Fi 可用；HTTP 服务端口 8137，由会话后台进程启动，约 10 分钟后会被回收）：
-
-- 考生端：http://127.0.0.1:8137/
-- 管理员台：http://127.0.0.1:8137/admin.html
-- 同一 Wi-Fi 下手机试测：http://192.168.1.102:8137/ （换网络后用 `ipconfig` 查本机 IPv4）
-- 重启命令：`python -m http.server 8137 --bind 0.0.0.0`
-
-> 外部人员请使用公网入口；本地地址（127.0.0.1 / 192.168.x.x）只在本机或同一 Wi-Fi 内有效。
+## 一、仓库是什么
 
 一套可以直接上线的在线测试：考生用「手机号 + 一次性邀请码」进入，随机抽 A/B/C 卷之一（每卷 100 题：单选 60 + 双选 40，满分 100），60 分钟作答，交卷即出分、五档等级、模块得分、错题解析与补训建议；管理员在本地生成邀请码、导入成绩回执、导出 Excel 可读的 CSV。
 
 - 纯静态：HTML + CSS + 原生 JS，无构建、无后端、无第三方依赖。
 - 可直接拖到 GitHub Pages、任何静态托管或内网服务器。
-- 考生端：`index.html`；管理员台：`admin.html`（当前口令 `Ydjy-2026`，在 `assets/config.js` 修改）。
 
 ## 二、题库口径（300 题）
 
