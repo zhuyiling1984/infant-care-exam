@@ -7,8 +7,8 @@ window.EXAM_CONFIG = {
   passScore: 60,
   deviceDailyLimit: 3,
   secret: "YJ-YYSHI-2026-PILOT-KEY",
-  adminPass: "yy2026",
-  showDemo: true,
+  adminPass: "Ydjy-2026",
+  showDemo: false,
   demoCodes: [
     { name: "体验考生A", phone: "13800000001", code: "YB-ADEMOA1-HE6Z", paper: "A" },
     { name: "体验考生B", phone: "13800000002", code: "YB-BDEMOB1-CK0E", paper: "B" },

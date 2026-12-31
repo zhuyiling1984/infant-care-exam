@@ -7,20 +7,25 @@
 
 ## 一、这个仓库是什么
 
-**本地预览入口**（HTTP 服务已在仓库目录启动，端口 8137）：
+**公网入口**（已发布，电脑、手机、外部网络均可访问；首次打开需带 `sharecode` 参数）：
+
+- 考生端：https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z
+- 管理员台：https://yuandian-care-exam.app.workbuddy.host/admin.html?sharecode=E57LHEFE4Z （口令 `Ydjy-2026`）
+
+**本地预览入口**（仅本机 / 同一 Wi-Fi 可用；HTTP 服务端口 8137，由会话后台进程启动，约 10 分钟后会被回收）：
 
 - 考生端：http://127.0.0.1:8137/
 - 管理员台：http://127.0.0.1:8137/admin.html
 - 同一 Wi-Fi 下手机试测：http://192.168.1.102:8137/ （换网络后用 `ipconfig` 查本机 IPv4）
 - 重启命令：`python -m http.server 8137 --bind 0.0.0.0`
 
-上线到 GitHub Pages 后，入口为 `https://<用户名>.github.io/infant-care-exam/` 与 `.../admin.html`。
+> 外部人员请使用公网入口；本地地址（127.0.0.1 / 192.168.x.x）只在本机或同一 Wi-Fi 内有效。
 
 一套可以直接上线的在线测试：考生用「手机号 + 一次性邀请码」进入，随机抽 A/B/C 卷之一（每卷 100 题：单选 60 + 双选 40，满分 100），60 分钟作答，交卷即出分、五档等级、模块得分、错题解析与补训建议；管理员在本地生成邀请码、导入成绩回执、导出 Excel 可读的 CSV。
 
 - 纯静态：HTML + CSS + 原生 JS，无构建、无后端、无第三方依赖。
 - 可直接拖到 GitHub Pages、任何静态托管或内网服务器。
-- 考生端：`index.html`；管理员台：`admin.html`（默认口令 `yy2026`，在 `assets/config.js` 修改）。
+- 考生端：`index.html`；管理员台：`admin.html`（当前口令 `Ydjy-2026`，在 `assets/config.js` 修改）。
 
 ## 二、题库口径（300 题）
 
@@ -80,7 +85,7 @@ python -m http.server 8080
 
 > 直接双击 `index.html` 也能跑，但建议用 `http://localhost` 打开（剪贴板等浏览器能力更完整）。
 
-体验码（默认开启，上线前把 `config.js` 的 `showDemo` 改为 `false`）：
+体验码（`showDemo` 已设为 `false`，登录页不展示；知道号码者可手动输入使用，需填对应手机号）：
 
 | 姓名 | 手机号 | 邀请码 | 试卷 |
 |---|---|---|---|
@@ -116,7 +121,7 @@ gh run list --limit 3       # 等待 Deploy exam site 工作流变绿
 
 ## 六、管理员操作流程（5 步）
 
-1. 打开 `admin.html`，输入管理员口令（默认 `yy2026`，请先改 `config.js`）。
+1. 打开 `admin.html`，输入管理员口令（当前为 `Ydjy-2026`，可在 `config.js` 修改）。
 2. 「① 生成邀请码」：从 Excel 复制「姓名 + 手机号」两列粘贴进来 → 生成邀请码。系统按顺序轮换 A/B/C 卷，一码一人。
 3. 下载「邀请码发放表 CSV」，把链接 + 邀请码发给考生（微信/短信/招聘平台均可）。
 4. 考生交卷后，报告页生成 `R1-` 开头的成绩回执；考生复制发给管理员。
@@ -151,9 +156,9 @@ gh run list --limit 3       # 等待 Deploy exam site 工作流变绿
 | `durationMinutes` | 60 | 考试时长（分钟），开考后写入个人状态，改配置不影响已开考考生 |
 | `passScore` | 60 | 界面展示用合格线 |
 | `deviceDailyLimit` | 3 | 同设备 24 小时最多绑定邀请码数 |
-| `adminPass` | `yy2026` | 管理员台口令，**上线前必改** |
-| `secret` | 示例密钥 | 邀请码/回执校验密钥，**改后已发邀请码全部失效**，须重新生成 |
-| `showDemo` | `true` | 是否展示体验码，上线前改 `false` |
+| `adminPass` | `Ydjy-2026` | 管理员台口令（已由默认 `yy2026` 改掉） |
+| `secret` | 示例密钥（尚未改） | 邀请码/回执校验密钥，**改后已发邀请码全部失效**，须重新生成 |
+| `showDemo` | `false` | 是否展示体验码（已关闭；手动输入仍可用） |
 
 ## 十、依据与版本
 
