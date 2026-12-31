@@ -11,6 +11,7 @@
 
 - 考生端：https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z
 - 管理员台：https://yuandian-care-exam.app.workbuddy.host/admin.html?sharecode=E57LHEFE4Z （口令 `Ydjy-2026`）
+- **PC 端**：同样用上面两条链接（Chrome / Edge 最新版，整条粘贴地址栏，不要截断 `?sharecode=` 之后的部分）；首次打开写入 30 天 Cookie，之后可直接刷新或收藏书签。本地 `127.0.0.1:8137` 仅作内部试测，不要发给外部人员。
 - **手机端**：与电脑端用同一条链接（无需单独地址），手机浏览器粘贴即可；或扫码：考生入口二维码 https://www.workbuddy.cn/space/d/bKE497ZQPEEtE89iSCKhw1 ／ 管理员入口二维码 https://www.workbuddy.cn/space/d/J6ImauH2gPVYWcL0LHZGsH （本地文件 `育婴师在线测试_手机端考生入口二维码.png`、`育婴师在线测试_手机端管理员入口二维码.png`）。首次打开必须保留 `?sharecode=...`，缺参数会返回 403；打开一次后 Cookie 30 天内有效。
 
 **本地预览入口**（仅本机 / 同一 Wi-Fi 可用；HTTP 服务端口 8137，由会话后台进程启动，约 10 分钟后会被回收）：
@@ -115,9 +116,11 @@ gh api -X POST repos/{owner}/infant-care-exam/pages -f build_type=workflow
 gh run list --limit 3       # 等待 Deploy exam site 工作流变绿
 ```
 
-上线地址：`https://<你的用户名>.github.io/infant-care-exam/`。
-然后把该链接发给考生，并把管理员生成 CSV 里的邀请码逐一发放。
+**当前已上线地址**（平台托管，PC/手机/外部网络均可访问）：
+`https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z` （管理员台加 `/admin.html`，同样带 `sharecode`）。
+把该链接连同参数整条发给考生，并把管理员生成 CSV 里的邀请码逐一发放。
 
+> 上述 GitHub Pages 步骤为备选方案（本机 `gh` 未登录时使用）。若改用 GitHub Pages，上线地址为 `https://<你的用户名>.github.io/infant-care-exam/`，且无 `sharecode` 校验。
 > 不想公开题库：把仓库设为 Private 并开通 Pages（GitHub Pro/Team 支持私有仓库 Pages）；或改为内网静态服务器托管。
 
 ## 六、管理员操作流程（5 步）
