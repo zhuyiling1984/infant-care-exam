@@ -445,7 +445,7 @@
       '<div class="score-hero">' +
       '<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e8eeea" stroke-width="10"></circle><circle cx="60" cy="60" r="52" fill="none" stroke="' + color + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dash.toFixed(1) + '"></circle></svg><div class="val"><b>' + r.score + '</b><span>总分 / 100</span></div></div>' +
       '<div>' +
-      '<div class="muted">' + esc(CFG.title) + '</div>' +
+      '<div class="muted">' + esc(CFG.org) + ' · ' + esc(CFG.title) + '</div>' +
       '<h1 style="margin:4px 0 8px">' + (state.name ? esc(state.name) + "，" : "") + '你的测评结果</h1>' +
       '<div><span class="level-badge ' + r.levelCls + '">' + esc(r.level) + '</span> <span class="muted">手机尾号 ' + state.phone.slice(-4) + ' · ' + state.paper + ' 卷 · 用时约 ' + r.usedMinutes + ' 分钟 · ' + fmtDateTime(state.submittedAt) + '</span></div>' +
       '<p style="margin:10px 0 0;font-size:14px;color:var(--ink-2)">' + esc(r.levelDesc) + '</p>' +

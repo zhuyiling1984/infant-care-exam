@@ -2,7 +2,7 @@
 window.EXAM_CONFIG = {
   title: "育婴师岗位专业能力在线测试",
   subtitle: "0～3岁婴幼儿生活照料 · 保健护理 · 安全教育 · 早期发展",
-  org: "家政培训机构（示例）",
+  org: "上海沅点家政--在线培训系统V1.0",
   durationMinutes: 60,
   passScore: 60,
   deviceDailyLimit: 3,
