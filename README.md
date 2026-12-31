@@ -11,6 +11,7 @@
 
 - 考生端：https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z
 - 管理员台：https://yuandian-care-exam.app.workbuddy.host/admin.html?sharecode=E57LHEFE4Z （口令 `Ydjy-2026`）
+- **手机端**：与电脑端用同一条链接（无需单独地址），手机浏览器粘贴即可；或扫描根目录二维码 `育婴师在线测试_手机端考生入口二维码.png` / `育婴师在线测试_手机端管理员入口二维码.png`。首次打开必须保留 `?sharecode=...`，缺参数会返回 403；打开一次后 Cookie 30 天内有效。
 
 **本地预览入口**（仅本机 / 同一 Wi-Fi 可用；HTTP 服务端口 8137，由会话后台进程启动，约 10 分钟后会被回收）：
 
