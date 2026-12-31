@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>管理员台 · 育婴师在线测试</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">管</div>
+      <div>管理员台<small>育婴师岗位专业能力在线测试</small></div>
+    </div>
+    <div class="top-meta">
+      <a class="btn ghost" href="index.html" style="padding:7px 12px;font-size:13px">返回考生端</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 口令 -->
+  <section id="gate" class="card" style="max-width:460px;margin:40px auto">
+    <h1 style="font-size:22px">管理员登录</h1>
+    <p class="lead small">输入管理员口令进入。本页数据仅保存在当前浏览器，请定期导出 CSV 备份。</p>
+    <div class="field">
+      <label for="pass">管理员口令</label>
+      <input class="input" id="pass" type="password" placeholder="默认口令见 config.js 的 adminPass">
+    </div>
+    <div id="gateErr" class="alert error hidden"></div>
+    <button class="btn primary block" id="btnGate">进入</button>
+  </section>
+
+  <section id="adminMain" class="hidden">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="gen">① 生成邀请码</button>
+      <button class="tab" data-tab="receipt">② 回执导入与汇总</button>
+      <button class="tab" data-tab="help">③ 使用说明与限制</button>
+    </div>
+
+    <!-- 生成 -->
+    <div id="tab-gen">
+      <div class="card">
+        <h2>批量生成邀请码</h2>
+        <p class="small muted">每行一位考生，格式：<b>姓名,手机号</b>（逗号、空格或制表符分隔，可直接从 Excel 两列复制粘贴）。系统按顺序轮换分配 A / B / C 卷（三套卷题面互不重叠）。</p>
+        <div class="field">
+          <textarea class="input" id="rosterInput" placeholder="张三,13800001111&#10;李四,13900002222&#10;王五,13700003333"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btnGenerate">生成邀请码</button>
+          <button class="btn ghost" id="btnDemoGenerate">生成 3 个体验码</button>
+          <button class="btn ghost" id="btnDownloadRoster">下载发放表 CSV</button>
+          <button class="btn ghost" id="btnDownloadSummary">下载成绩汇总 CSV</button>
+          <button class="btn danger" id="btnClearRoster">清空名单</button>
+        </div>
+        <div id="genMsg" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <h2 style="margin:0">邀请码发放表</h2>
+          <span class="muted" id="rosterStat"></span>
+        </div>
+        <div class="table-wrap" style="margin-top:12px">
+          <table class="tbl" id="rosterTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回执 -->
+    <div id="tab-receipt" class="hidden">
+      <div class="card">
+        <h2>导入考生成绩回执</h2>
+        <p class="small muted">考生交卷后报告页会生成一串以 <code>R1-</code> 开头的回执码，发给你后粘贴到下方（每行一条），即可写入汇总表。</p>
+        <div class="field">
+          <textarea class="input" id="receiptInput" placeholder="R1-xxxxxxxxxxxxxxxx-XXXX&#10;R1-xxxxxxxxxxxxxxxx-XXXX"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btnImport">导入回执</button>
+          <button class="btn ghost" id="btnDownloadSummary2">下载成绩汇总 CSV</button>
+        </div>
+        <div id="importMsg" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>成绩汇总</h2>
+        <div class="table-wrap" style="margin-top:12px">
+          <table class="tbl" id="summaryTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 帮助 -->
+    <div id="tab-help" class="hidden">
+      <div class="card">
+        <h2>发码与收分流程</h2>
+        <div class="info-list">
+          <div class="info-item"><div class="num">1</div><div><b>导入名单生成邀请码</b><span>姓名 + 手机号 → 一码一人，A/B/C 卷轮换</span></div></div>
+          <div class="info-item"><div class="num">2</div><div><b>把链接和邀请码发给考生</b><span>考生凭“手机号 + 邀请码”进入，同一码不能绑定其他手机号</span></div></div>
+          <div class="info-item"><div class="num">3</div><div><b>考生交卷，生成成绩回执</b><span>报告页可打印 PDF，也可复制作答回执</span></div></div>
+          <div class="info-item"><div class="num">4</div><div><b>导入回执并导出汇总</b><span>CSV 可直接用 Excel 打开，用于招聘决策与归档</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>静态网页模式的边界（务必知晓）</h2>
+        <ul class="small" style="margin:0;padding-left:20px;color:var(--ink-2);line-height:1.9">
+          <li>邀请码校验、一人一码、绑定与续答记录保存在<b>考生本机浏览器</b>；换手机/换浏览器/清缓存后原绑定不随之迁移，需管理员补发新码。</li>
+          <li>无法阻止“同一邀请码被拍照转给他人”或“清除浏览器数据后重答”，本模式是<b>提高违规成本</b>，不是绝对防护。</li>
+          <li>管理员口令与邀请码校验算法都在前端代码里，<b>防误用不防有意破解</b>；正式大规模使用建议升级为带服务端的版本（云数据库 + 云端校验）。</li>
+          <li>手机号真实性由发码记录背书（无短信验证），这是本方案的既定取舍。</li>
+          <li>管理员台数据保存在当前浏览器：更换设备或清理浏览器前，请先导出 CSV。</li>
+          <li>补发新码后旧码标记“已作废”，旧码在本机的绑定仍存在，需让考生使用新码；旧成绩如已生成仍以回执为准。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="footer">管理员台 · 育婴师岗位专业能力在线测试</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/codes.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

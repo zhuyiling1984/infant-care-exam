@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>育婴师岗位专业能力在线测试</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">育</div>
+      <div>育婴师专业能力测试<small id="brandOrg">家政培训机构</small></div>
+    </div>
+    <div class="top-meta" id="topMeta">
+      <span class="pill">100 题 · 满分 100</span>
+      <span class="pill">60 分钟</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="mainWrap">
+  <!-- ============ 登录 ============ -->
+  <section id="viewLogin">
+    <div class="hero">
+      <div class="card login-panel">
+        <h1>育婴师岗位<br>专业能力在线测试</h1>
+        <p class="lead">面向育婴员、育儿嫂上岗前的能力摸底。覆盖 0～3 岁生活照料、安全防护、保健护理与早期发展，<b>不含疾病诊断、用药与治疗类题目</b>。</p>
+        <form id="loginForm" autocomplete="off">
+          <div class="field">
+            <label for="phone">手机号（发放邀请码时登记的手机号）</label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" required>
+          </div>
+          <div class="field">
+            <label for="code">一次性邀请码</label>
+            <input class="input code" id="code" name="code" type="text" maxlength="20" placeholder="YB-AXXXXXX-XXXX" spellcheck="false" autocapitalize="characters" required>
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="consent">
+            <span>我已阅读并同意：本次测试收集手机号、答题记录与成绩，仅用于本次岗位能力测评与招聘参考；测评结果<b>不替代职业资格证书</b>，也不作为唯一录用依据。</span>
+          </label>
+          <div id="loginErr" class="alert error hidden"></div>
+          <div style="margin-top:16px">
+            <button class="btn primary lg block" type="submit" id="btnLogin">验证并进入测试</button>
+          </div>
+        </form>
+        <div id="demoBox" class="demo-box hidden">
+          <b>体验通道（上线前请在 config.js 关闭 showDemo）</b><br>
+          点击任意体验码自动填入，手机号需与下方一致：
+          <div id="demoList" style="margin-top:6px;display:grid;gap:6px"></div>
+        </div>
+        <p class="muted" style="margin-top:14px">一个手机号 + 一个邀请码仅可绑定一次；提交后不可重考。中途退出可凭相同手机号与邀请码在本机续答。</p>
+      </div>
+
+      <div class="card">
+        <h2>测试流程</h2>
+        <div class="info-list">
+          <div class="info-item"><div class="num">1</div><div><b>验证邀请码</b><span>管理员发放“姓名 + 手机号 + 邀请码”，一码一人</span></div></div>
+          <div class="info-item"><div class="num">2</div><div><b>随机组卷</b><span>按邀请码分配到 A / B / C 卷之一，题序与选项均乱序</span></div></div>
+          <div class="info-item"><div class="num">3</div><div><b>60 分钟作答</b><span>60 道单选 + 40 道双选；双选全对得 1 分，漏选、错选不得分</span></div></div>
+          <div class="info-item"><div class="num">4</div><div><b>交卷即出报告</b><span>总分、五档等级、模块得分、错题解析与补训建议</span></div></div>
+        </div>
+        <div class="alert info" style="margin-top:16px">
+          <b>边界说明：</b>本测试只考查“该做什么、按什么顺序、依据哪条”。涉及黄疸、发热、脐部感染、腹泻脱水等异常征象，只考“识别 + 停止操作 + 报告/转诊”，不考用药、治疗与剂量。
+        </div>
+        <p class="muted">依据：育婴员国家基本职业培训包（五级至三级）；WHO 婴幼儿喂养指南。专家包 v1.0.1。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section id="viewExam" class="hidden">
+    <div class="exam-layout">
+      <div>
+        <div class="exam-head">
+          <div>
+            <span class="pill" id="examWho">考生</span>
+            <span class="pill" id="examPaper">A 卷</span>
+          </div>
+          <div class="timer" id="timer">60:00</div>
+        </div>
+        <div id="switchWarn" class="alert warn hidden"></div>
+        <div class="card q-card" id="qCard"></div>
+      </div>
+      <aside class="card side-nav">
+        <div class="row between">
+          <h3 style="margin:0">答题卡</h3>
+          <span class="muted" id="answeredCount">0 / 100</span>
+        </div>
+        <div class="q-grid" id="qGrid"></div>
+        <div class="legend"><span><i></i>已答</span><span>白底 = 未答</span><span>粗框 = 当前题</span></div>
+        <div style="margin-top:14px">
+          <button class="btn warn block" id="btnSubmit">交卷</button>
+        </div>
+        <p class="muted" style="margin:10px 0 0">单题 1 分；双选必须选满 2 项且完全正确才得分。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 报告 ============ -->
+  <section id="viewReport" class="hidden"></section>
+</main>
+
+<div class="footer">
+  育婴师岗位专业能力在线测试 · 测评结果不替代职业资格证书 · 专家包 v1.0.1
+</div>
+
+<div id="modalRoot"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/codes.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
