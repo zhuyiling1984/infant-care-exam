@@ -2,17 +2,19 @@
 
 > 首期试点：只做「育婴师」1 个岗位；邀请码制；不含疾病诊断、用药与治疗类题目。
 > 题库依据：育婴员国家基本职业培训包（五级至三级）+ WHO 婴幼儿喂养指南。
-> 版本：V1.1（2026-12-31）｜ 专家包 v1.0.1
-> 修订：顶部小标题与页脚统一为「上海沅点家政--在线培训系统V1.0」；题目区字号放大、对比度增强（题库与判分未变）。
+> 版本：V1.5（2026-12-31）｜ 专家包 v1.0.1
+> 修订：V1.1 统一品牌与字号；V1.5 公网入口迁至 GitHub Pages（地址不含 workbuddy、无需 sharecode），题库与判分未变。
 
 ## 一、这个仓库是什么
 
-**公网入口**（已发布，电脑、手机、外部网络均可访问；首次打开需带 `sharecode` 参数）：
+**公网入口**（GitHub Pages，公开静态站点，电脑、手机、外部网络均可直接访问，无需任何参数）：
 
-- 考生端：https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z
-- 管理员台：https://yuandian-care-exam.app.workbuddy.host/admin.html?sharecode=E57LHEFE4Z （口令 `Ydjy-2026`）
-- **PC 端**：同样用上面两条链接（Chrome / Edge 最新版，整条粘贴地址栏，不要截断 `?sharecode=` 之后的部分）；首次打开写入 30 天 Cookie，之后可直接刷新或收藏书签。本地 `127.0.0.1:8137` 仅作内部试测，不要发给外部人员。
-- **手机端**：与电脑端用同一条链接（无需单独地址），手机浏览器粘贴即可；或扫码：考生入口二维码 https://www.workbuddy.cn/space/d/bKE497ZQPEEtE89iSCKhw1 ／ 管理员入口二维码 https://www.workbuddy.cn/space/d/J6ImauH2gPVYWcL0LHZGsH （本地文件 `育婴师在线测试_手机端考生入口二维码.png`、`育婴师在线测试_手机端管理员入口二维码.png`）。首次打开必须保留 `?sharecode=...`，缺参数会返回 403；打开一次后 Cookie 30 天内有效。
+- 考生端：https://zhuyiling1984.github.io/infant-care-exam/
+- 管理员台：https://zhuyiling1984.github.io/infant-care-exam/admin.html （口令 `Ydjy-2026`）
+- 仓库：https://github.com/zhuyiling1984/infant-care-exam
+- **PC 端**：复制上面链接到 Chrome / Edge 最新版地址栏打开，收藏书签即可；地址不含 workbuddy，也无需 `sharecode`。本地 `127.0.0.1:8137` 仅作内部试测。
+- **手机端**：与电脑端用同一条链接（无需单独地址），手机浏览器粘贴即可；或扫码：考生入口二维码 https://www.workbuddy.cn/space/d/bKE497ZQPEEtE89iSCKhw1 ／ 管理员入口二维码 https://www.workbuddy.cn/space/d/J6ImauH2gPVYWcL0LHZGsH （本地文件 `育婴师在线测试_手机端考生入口二维码.png`、`育婴师在线测试_手机端管理员入口二维码.png`，已指向新地址）。
+- 旧平台链接 `https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z` 仍可访问，但地址含 workbuddy 且需带参，已不再对外发放。
 
 **本地预览入口**（仅本机 / 同一 Wi-Fi 可用；HTTP 服务端口 8137，由会话后台进程启动，约 10 分钟后会被回收）：
 
@@ -95,33 +97,19 @@ python -m http.server 8080
 | 体验考生B | 13800000002 | `YB-BDEMOB1-CK0E` | B |
 | 体验考生C | 13800000003 | `YB-CDEMOC1-PNTE` | C |
 
-## 五、部署到 GitHub Pages
+## 五、部署与更新（GitHub Pages）
 
-本机交付时 `gh` 未登录，仓库已按 Pages 规范就绪，登录后二选一即可上线：
+已上线：公开仓库 `zhuyiling1984/infant-care-exam`，Pages 采用「从 `main` 分支根目录发布」（`build_type=legacy`），根目录已放 `.nojekyll` 关闭 Jekyll 处理。日常更新只需：
 
 ```bash
-# 1) 登录 GitHub CLI（一次性）
-gh auth login
-
-# 2) 在 infant-care-exam 目录初始化仓库并推送
 cd infant-care-exam
-git init -b main
-git add .
-git commit -m "feat: 育婴师岗位专业能力在线测试（邀请码制）"
-gh repo create infant-care-exam --public --source=. --remote=origin --push
-
-# 3) 开启 Pages：Source 选 GitHub Actions
-gh api -X POST repos/{owner}/infant-care-exam/pages -f build_type=workflow
-# 若已存在 Pages 配置，用 -X PUT 更新即可
-gh run list --limit 3       # 等待 Deploy exam site 工作流变绿
+git add -A && git commit -m "更新说明"
+git push origin main        # 约 1–2 分钟后自动重新构建
 ```
 
-**当前已上线地址**（平台托管，PC/手机/外部网络均可访问）：
-`https://yuandian-care-exam.app.workbuddy.host/?sharecode=E57LHEFE4Z` （管理员台加 `/admin.html`，同样带 `sharecode`）。
-把该链接连同参数整条发给考生，并把管理员生成 CSV 里的邀请码逐一发放。
-
-> 上述 GitHub Pages 步骤为备选方案（本机 `gh` 未登录时使用）。若改用 GitHub Pages，上线地址为 `https://<你的用户名>.github.io/infant-care-exam/`，且无 `sharecode` 校验。
-> 不想公开题库：把仓库设为 Private 并开通 Pages（GitHub Pro/Team 支持私有仓库 Pages）；或改为内网静态服务器托管。
+- 线上地址：https://zhuyiling1984.github.io/infant-care-exam/ （管理员台 `/admin.html`）
+- 备注：`.github/workflows/pages.yml` 是 Actions 自动部署备用流；授权账号当前 Actions 计费受限（任务无法启动），所以未启用。若以后开通 Actions，可在 Settings → Pages 把 Source 切到 GitHub Actions。
+- 改用私有仓库：需 GitHub Pro/Team 才支持私有仓库 Pages；或改为内网静态服务器托管。
 
 ## 六、管理员操作流程（5 步）
 
